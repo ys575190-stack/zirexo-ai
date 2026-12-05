@@ -183,8 +183,11 @@
   </footer>
 
   
+
 <script>
   const API_URL = "https://zirexo-ai-api.yasinshaikhbba24-27.workers.dev/chat";
+
+  const chatHistory = [];
 
   async function sendMessage() {
     const input = document.getElementById("userInput");
@@ -199,6 +202,7 @@
     messages.appendChild(userMessage);
 
     input.value = "";
+    input.disabled = true;
 
     const botMessage = document.createElement("div");
     botMessage.className = "message";
@@ -213,7 +217,10 @@
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({
+          message: text,
+          history: chatHistory
+        })
       });
 
       const data = await response.json();
@@ -224,15 +231,21 @@
 
       botMessage.textContent = "ZIREXO AI: " + data.reply;
 
+      chatHistory.push(
+        { role: "user", content: text },
+        { role: "assistant", content: data.reply }
+      );
+
     } catch (error) {
       botMessage.textContent =
         "ZIREXO AI: Sorry, something went wrong. " + error.message;
     }
 
+    input.disabled = false;
+    input.focus();
     messages.scrollTop = messages.scrollHeight;
   }
 </script>
   
-
 </body>
 </html>
