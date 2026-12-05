@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZIREXO AI - Think Smarter</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -15,12 +16,15 @@
     body {
       font-family: Arial, sans-serif;
       background: #101114;
-      color: #ffffff;
+      color: #fff;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
-      padding: 20px;
+      height: 65px;
+      padding: 0 20px;
       border-bottom: 1px solid #292b33;
       display: flex;
       align-items: center;
@@ -28,7 +32,7 @@
     }
 
     .logo {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: bold;
       letter-spacing: 1px;
     }
@@ -37,215 +41,374 @@
       color: #70b7ff;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
     .status {
       color: #9ca3af;
       font-size: 12px;
     }
 
+    .new-chat {
+      background: #282b34;
+      color: white;
+      border: 1px solid #444854;
+      padding: 9px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
     main {
-      max-width: 760px;
-      margin: 100px auto;
-      padding: 20px;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 36px;
-      margin-bottom: 15px;
-    }
-
-    h1 span {
-      color: #70b7ff;
-    }
-
-    .subtitle {
-      color: #a5a7b0;
-      margin-bottom: 45px;
-      line-height: 1.6;
-    }
-
-    .chat {
-      background: #1a1c22;
-      border: 1px solid #343741;
-      border-radius: 18px;
-      padding: 15px;
-      text-align: left;
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 25px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     #messages {
-      min-height: 100px;
-      max-height: 300px;
+      flex: 1;
+      min-height: 300px;
+      max-height: 65vh;
       overflow-y: auto;
-      padding: 10px;
+      padding: 10px 0;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: 90px auto 35px;
+    }
+
+    .welcome h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .welcome h1 span {
+      color: #70b7ff;
+    }
+
+    .welcome p {
+      color: #a5a7b0;
       line-height: 1.6;
     }
 
-    .message {
-      padding: 12px;
-      margin-bottom: 10px;
-      border-radius: 12px;
-      background: #282b34;
-      overflow-wrap: anywhere;
+    .message-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+      align-items: flex-start;
     }
 
-    .input-area {
+    .avatar {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #282b34;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #70b7ff;
+    }
+
+    .user .avatar {
+      background: #70b7ff;
+      color: #101114;
+    }
+
+    .message-content {
+      background: #1a1c22;
+      border: 1px solid #343741;
+      border-radius: 12px;
+      padding: 13px 15px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      flex: 1;
+    }
+
+    .user .message-content {
+      background: #222b38;
+      border-color: #35475c;
+    }
+
+    .typing {
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .input-box {
+      background: #1a1c22;
+      border: 1px solid #444854;
+      border-radius: 16px;
+      padding: 10px;
       display: flex;
       gap: 10px;
+      align-items: center;
     }
 
     input {
       flex: 1;
       min-width: 0;
-      padding: 15px;
-      border: 1px solid #444854;
-      border-radius: 12px;
-      background: #101114;
+      background: transparent;
       color: white;
-      font-size: 15px;
+      border: none;
       outline: none;
+      padding: 12px;
+      font-size: 15px;
     }
 
-    button {
-      padding: 14px 18px;
-      border: none;
-      border-radius: 12px;
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .send {
       background: #70b7ff;
       color: #101114;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 17px;
       font-weight: bold;
       cursor: pointer;
     }
 
     .note {
-      margin-top: 20px;
-      font-size: 12px;
+      text-align: center;
       color: #858995;
+      font-size: 11px;
+      margin-top: 12px;
     }
 
     footer {
       text-align: center;
       color: #858995;
-      padding: 30px 15px;
-      font-size: 12px;
+      padding: 15px;
+      font-size: 11px;
+      border-top: 1px solid #292b33;
     }
 
     @media (max-width: 500px) {
+      header {
+        padding: 0 12px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .status {
+        display: none;
+      }
+
       main {
-        margin: 65px auto;
+        padding: 15px 12px;
       }
 
-      h1 {
-        font-size: 29px;
+      .welcome {
+        margin-top: 75px;
       }
 
-      button {
+      .welcome h1 {
+        font-size: 28px;
+      }
+
+      #messages {
+        max-height: 62vh;
+      }
+
+      .send {
         padding: 12px;
       }
     }
   </style>
 </head>
+
 <body>
 
   <header>
     <div class="logo">ZIREXO <span>AI</span></div>
-    <div class="status">Early Development</div>
+
+    <div class="header-right">
+      <div class="status">AI Assistant</div>
+      <button class="new-chat" onclick="newChat()">
+        + New Chat
+      </button>
+    </div>
   </header>
 
   <main>
-    <h1>Think Smarter.<br><span>Discover More.</span></h1>
 
-    <p class="subtitle">
-      Your intelligent multilingual AI assistant.
-      Ask questions, explore ideas and learn something new.
-    </p>
+    <div id="messages">
 
-    <section class="chat">
-      <div id="messages">
-        <div class="message">
-          Welcome to ZIREXO AI! How can I help you today?
-        </div>
+      <div class="welcome" id="welcome">
+        <h1>Think Smarter.<br>
+          <span>Discover More.</span>
+        </h1>
+
+        <p>
+          Your intelligent multilingual AI assistant.<br>
+          Ask questions, explore ideas and learn something new.
+        </p>
       </div>
 
-      <div class="input-area">
-        <input id="userInput" type="text"
-          placeholder="Message ZIREXO AI..."
-          onkeydown="if(event.key==='Enter') sendMessage()">
-        <button onclick="sendMessage()">Send</button>
-      </div>
-    </section>
+    </div>
+
+    <form class="input-box" id="chatForm">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Message ZIREXO AI..."
+        autocomplete="off"
+      >
+
+      <button class="send" id="sendButton" type="submit">
+        Send
+      </button>
+    </form>
 
     <p class="note">
-      ZIREXO AI is an early prototype. AI responses are not connected yet.
+      ZIREXO AI can make mistakes. Verify important information.
     </p>
+
   </main>
 
   <footer>
     ZIREXO AI © 2026 | Created by Yasin
   </footer>
 
-  
+  <script>
+    const API_URL =
+      "https://zirexo-ai-api.yasinshaikhbba24-27.workers.dev/chat";
 
-<script>
-  const API_URL = "https://zirexo-ai-api.yasinshaikhbba24-27.workers.dev/chat";
+    const chatHistory = [];
 
-  const chatHistory = [];
-
-  async function sendMessage() {
-    const input = document.getElementById("userInput");
     const messages = document.getElementById("messages");
-    const text = input.value.trim();
+    const input = document.getElementById("userInput");
+    const sendButton = document.getElementById("sendButton");
+    const chatForm = document.getElementById("chatForm");
 
-    if (!text) return;
+    function addMessage(role, text, typing = false) {
+      const row = document.createElement("div");
+      row.className = "message-row " + role;
 
-    const userMessage = document.createElement("div");
-    userMessage.className = "message";
-    userMessage.textContent = "You: " + text;
-    messages.appendChild(userMessage);
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = role === "user" ? "YOU" : "AI";
 
-    input.value = "";
-    input.disabled = true;
+      const content = document.createElement("div");
+      content.className = "message-content";
 
-    const botMessage = document.createElement("div");
-    botMessage.className = "message";
-    botMessage.textContent = "ZIREXO AI: Thinking...";
-    messages.appendChild(botMessage);
-
-    messages.scrollTop = messages.scrollHeight;
-
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: text,
-          history: chatHistory
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || data.error || "Request failed");
+      if (typing) {
+        content.classList.add("typing");
       }
 
-      botMessage.textContent = "ZIREXO AI: " + data.reply;
+      content.textContent = text;
 
-      chatHistory.push(
-        { role: "user", content: text },
-        { role: "assistant", content: data.reply }
-      );
+      row.appendChild(avatar);
+      row.appendChild(content);
+      messages.appendChild(row);
 
-    } catch (error) {
-      botMessage.textContent =
-        "ZIREXO AI: Sorry, something went wrong. " + error.message;
+      messages.scrollTop = messages.scrollHeight;
+
+      return row;
     }
 
-    input.disabled = false;
-    input.focus();
-    messages.scrollTop = messages.scrollHeight;
-  }
-</script>
-  
+    async function sendMessage() {
+      const text = input.value.trim();
+
+      if (!text || sendButton.disabled) return;
+
+      const welcome = document.getElementById("welcome");
+      if (welcome) welcome.remove();
+
+      addMessage("user", text);
+
+      input.value = "";
+      input.disabled = true;
+      sendButton.disabled = true;
+
+      const typingRow = addMessage(
+        "assistant",
+        "ZIREXO AI is thinking...",
+        true
+      );
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: text,
+            history: chatHistory
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.detail || data.error || "Request failed"
+          );
+        }
+
+        typingRow.remove();
+
+        addMessage("assistant", data.reply);
+
+        chatHistory.push(
+          { role: "user", content: text },
+          { role: "assistant", content: data.reply }
+        );
+
+      } catch (error) {
+        typingRow.remove();
+
+        addMessage(
+          "assistant",
+          "Sorry, something went wrong. " + error.message
+        );
+      }
+
+      input.disabled = false;
+      sendButton.disabled = false;
+      input.focus();
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      sendMessage();
+    });
+
+    function newChat() {
+      chatHistory.length = 0;
+
+      messages.innerHTML = `
+        <div class="welcome" id="welcome">
+          <h1>Think Smarter.<br>
+            <span>Discover More.</span>
+          </h1>
+          <p>
+            Your intelligent multilingual AI assistant.<br>
+            Ask questions, explore ideas and learn something new.
+          </p>
+        </div>
+      `;
+
+      input.value = "";
+      input.focus();
+    }
+  </script>
+
 </body>
 </html>
