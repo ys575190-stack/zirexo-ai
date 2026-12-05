@@ -295,6 +295,25 @@
     const sendButton = document.getElementById("sendButton");
     const chatForm = document.getElementById("chatForm");
 
+    function formatMessage(text, element) {
+  const parts = text.split(/(\*\*.*?\*\*|`.*?`|\n)/g);
+
+  parts.forEach(part => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      const bold = document.createElement("strong");
+      bold.textContent = part.slice(2, -2);
+      element.appendChild(bold);
+    } else if (part.startsWith("`") && part.endsWith("`")) {
+      const code = document.createElement("code");
+      code.textContent = part.slice(1, -1);
+      element.appendChild(code);
+    } else if (part === "\n") {
+      element.appendChild(document.createElement("br"));
+    } else {
+      element.appendChild(document.createTextNode(part));
+    }
+  });
+    }
     function addMessage(role, text, typing = false) {
       const row = document.createElement("div");
       row.className = "message-row " + role;
@@ -310,7 +329,7 @@
         content.classList.add("typing");
       }
 
-      content.textContent = text;
+      formatMessage(text, content);
 
       row.appendChild(avatar);
       row.appendChild(content);
