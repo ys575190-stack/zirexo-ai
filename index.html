@@ -295,10 +295,36 @@
     const sendButton = document.getElementById("sendButton");
     const chatForm = document.getElementById("chatForm");
 
+    function addCodeBlock(code, element) {
+  const pre = document.createElement("pre");
+  const codeElement = document.createElement("code");
+
+  codeElement.textContent = code;
+  pre.appendChild(codeElement);
+  element.appendChild(pre);
+    }
+
    function formatMessage(text, element) {
   const lines = text.split("\n");
+    let insideCodeBlock = false;
+  let codeBuffer = [];     
 
   lines.forEach(line => {
+       if (line.trim().startsWith("```")) {
+      if (insideCodeBlock) {
+        addCodeBlock(codeBuffer.join("\n"), element);
+        codeBuffer = [];
+        insideCodeBlock = false;
+      } else {
+        insideCodeBlock = true;
+      }
+      return;
+    }
+
+    if (insideCodeBlock) {
+      codeBuffer.push(line);
+      return;
+    }     
     const trimmed = line.trim();
 
     if (!trimmed) return;
@@ -331,6 +357,9 @@
       formatInline(trimmed, paragraph);
       element.appendChild(paragraph);
     }
+      if (insideCodeBlock) {
+    addCodeBlock(codeBuffer.join("\n"), element);
+      }
   });
    } 
 
