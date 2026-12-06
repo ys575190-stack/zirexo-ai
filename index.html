@@ -245,6 +245,27 @@ pre code {
   font-size: 14px;
   line-height: 1.6;
 }
+    .code-container {
+  position: relative;
+  margin: 12px 0;
+}
+
+.copy-code {
+  display: block;
+  margin-left: auto;
+  margin-bottom: 8px;
+  padding: 7px 12px;
+  background: #374151;
+  color: white;
+  border: 1px solid #4b5563;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.copy-code:hover {
+  background: #4b5563;
+}
   </style>
 </head>
 
@@ -313,12 +334,31 @@ pre code {
     const chatForm = document.getElementById("chatForm");
 
     function addCodeBlock(code, element) {
+  const container = document.createElement("div");
+  container.className = "code-container";
+
+  const copyButton = document.createElement("button");
+  copyButton.textContent = "Copy Code";
+  copyButton.className = "copy-code";
+
   const pre = document.createElement("pre");
   const codeElement = document.createElement("code");
 
   codeElement.textContent = code;
   pre.appendChild(codeElement);
-  element.appendChild(pre);
+
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      copyButton.textContent = "Copied!";
+    } catch (error) {
+      copyButton.textContent = "Copy failed";
+    }
+  });
+
+  container.appendChild(copyButton);
+  container.appendChild(pre);
+  element.appendChild(container);
     }
 
    function formatMessage(text, element) {
