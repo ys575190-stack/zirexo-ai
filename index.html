@@ -334,8 +334,9 @@
   });
    } 
 
-function formatInline(text, element) {
-  const parts = text.split(/(\*\*.*?\*\*|\*.*?\*|`.*?`)/g);
+   function formatInline(text, element) {
+  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+  const parts = text.split(pattern);
 
   parts.forEach(part => {
     if (part.startsWith("**") && part.endsWith("**")) {
@@ -357,7 +358,8 @@ function formatInline(text, element) {
       element.appendChild(document.createTextNode(part));
     }
   });
-}
+   }
+    
     function addMessage(role, text, typing = false) {
       const row = document.createElement("div");
       row.className = "message-row " + role;
