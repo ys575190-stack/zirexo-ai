@@ -331,6 +331,280 @@
         padding: 11px;
       }
     }
+ 
+/* ZIREXO AI - Premium UI Upgrade */
+
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --panel: #121722;
+  --border: #252d3b;
+  --text: #f4f6fb;
+  --muted: #929bad;
+  --accent: #72aaff;
+}
+
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  min-height: 72px;
+  padding: 0 5%;
+  background: rgba(12, 15, 22, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  font-size: 23px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.logo span,
+.welcome h1 span {
+  color: var(--accent);
+}
+
+.new-chat {
+  background: #192333;
+  border: 1px solid #34445d;
+  border-radius: 12px;
+  padding: 10px 15px;
+  transition: 0.2s ease;
+}
+
+.new-chat:hover {
+  background: #25364e;
+}
+
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 22px;
+  min-height: 0;
+}
+
+#messages {
+  flex: 1;
+  min-height: 300px;
+  max-height: none;
+  overflow-y: auto;
+  padding: 20px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #354052 transparent;
+}
+
+.welcome {
+  margin: 100px auto 45px;
+  max-width: 650px;
+}
+
+.welcome h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.message-row {
+  gap: 13px;
+  margin-bottom: 28px;
+  width: 100%;
+}
+
+.avatar {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #192333;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.message-content {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 5px 2px;
+  line-height: 1.8;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.user {
+  justify-content: flex-end;
+}
+
+.user .avatar {
+  order: 2;
+  background: var(--accent);
+  color: #09111d;
+}
+
+.user .message-content {
+  flex: 0 1 auto;
+  max-width: 78%;
+  background: #1b293d;
+  border: 1px solid #2d405c;
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+
+.message-content h2,
+.message-content h3 {
+  color: #f5f7ff;
+  line-height: 1.4;
+}
+
+.message-content p {
+  margin-bottom: 12px;
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: 24px;
+  margin: 10px 0 16px;
+}
+
+.input-box {
+  background: #151b26;
+  border: 1px solid #303a4c;
+  border-radius: 20px;
+  padding: 8px 10px;
+  gap: 8px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.2);
+}
+
+.input-box:focus-within {
+  border-color: #649ce9;
+  box-shadow: 0 0 0 3px rgba(100, 156, 233, 0.12);
+}
+
+input {
+  font-size: 16px;
+  padding: 13px;
+}
+
+.send {
+  background: var(--accent);
+  border-radius: 13px;
+  padding: 13px 19px;
+  transition: 0.2s ease;
+}
+
+.send:hover {
+  background: #91bcff;
+}
+
+.note {
+  color: #788397;
+  font-size: 11px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  background: #0c0f16;
+  color: #788397;
+  padding: 17px;
+}
+
+.message-content code {
+  background: #202b3b;
+  color: #a9ceff;
+  border-radius: 5px;
+}
+
+.code-container {
+  min-width: 0;
+  width: 100%;
+}
+
+.message-content pre {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background: #0d1420;
+  border: 1px solid #29364a;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.message-content pre code {
+  min-width: max-content;
+  color: #dce8fa;
+}
+
+.copy-code {
+  background: #202d40;
+  border: 1px solid #35465f;
+  border-radius: 9px;
+}
+
+@media (max-width: 500px) {
+  header {
+    min-height: 62px;
+    padding: 0 13px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  #messages {
+    padding: 15px 2px;
+    max-height: none;
+  }
+
+  .welcome {
+    margin-top: 75px;
+  }
+
+  .welcome h1 {
+    font-size: 31px;
+  }
+
+  .message-row {
+    gap: 9px;
+    margin-bottom: 23px;
+  }
+
+  .message-content {
+    font-size: 14px;
+  }
+
+  .user .message-content {
+    max-width: 85%;
+  }
+
+  .input-box {
+    border-radius: 17px;
+  }
+
+  .send {
+    padding: 12px 14px;
+  }
+}
+    
   </style>
 </head>
 
