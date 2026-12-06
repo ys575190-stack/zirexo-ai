@@ -4,7 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZIREXO AI - Think Smarter</title>
+
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="ZIREXO AI - Your intelligent multilingual AI assistant. Think Smarter. Discover More.">
+
+  <title>ZIREXO AI - Think Smarter. Discover More.</title>
 
   <style>
     * {
@@ -23,12 +27,13 @@
     }
 
     header {
-      height: 65px;
+      min-height: 65px;
       padding: 0 20px;
       border-bottom: 1px solid #292b33;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .logo {
@@ -37,7 +42,8 @@
       letter-spacing: 1px;
     }
 
-    .logo span {
+    .logo span,
+    .welcome h1 span {
       color: #70b7ff;
     }
 
@@ -50,6 +56,10 @@
     .status {
       color: #9ca3af;
       font-size: 12px;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     .new-chat {
@@ -77,6 +87,7 @@
       max-height: 65vh;
       overflow-y: auto;
       padding: 10px 0;
+      scroll-behavior: smooth;
     }
 
     .welcome {
@@ -86,11 +97,8 @@
 
     .welcome h1 {
       font-size: 34px;
+      line-height: 1.35;
       margin-bottom: 12px;
-    }
-
-    .welcome h1 span {
-      color: #70b7ff;
     }
 
     .welcome p {
@@ -130,8 +138,38 @@
       padding: 13px 15px;
       line-height: 1.7;
       overflow-wrap: anywhere;
-      white-space: pre-wrap;
       flex: 1;
+      min-width: 0;
+    }
+
+    .message-content p {
+      margin: 0 0 10px;
+      white-space: pre-wrap;
+    }
+
+    .message-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .message-content h2 {
+      font-size: 21px;
+      margin: 12px 0 9px;
+    }
+
+    .message-content h3 {
+      font-size: 18px;
+      margin: 10px 0 7px;
+    }
+
+    .message-content ul,
+    .message-content ol {
+      padding-left: 24px;
+      margin: 7px 0 12px;
+    }
+
+    .message-content li {
+      padding-left: 3px;
+      margin-bottom: 5px;
     }
 
     .user .message-content {
@@ -165,6 +203,10 @@
       font-size: 15px;
     }
 
+    input::placeholder {
+      color: #858995;
+    }
+
     button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -193,6 +235,63 @@
       padding: 15px;
       font-size: 11px;
       border-top: 1px solid #292b33;
+    }
+
+    /* Inline code */
+
+    .message-content code {
+      background: #30333d;
+      color: #a9d4ff;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    /* Code blocks */
+
+    .code-container {
+      margin: 12px 0;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .copy-code {
+      display: block;
+      margin-left: auto;
+      margin-bottom: 7px;
+      padding: 7px 12px;
+      background: #374151;
+      color: white;
+      border: 1px solid #4b5563;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .copy-code:hover {
+      background: #4b5563;
+    }
+
+    .message-content pre {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      white-space: pre;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .message-content pre code {
+      display: block;
+      background: transparent;
+      color: #e5e7eb;
+      padding: 0;
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     @media (max-width: 500px) {
@@ -227,45 +326,11 @@
       .send {
         padding: 12px;
       }
+
+      .message-content {
+        padding: 11px;
+      }
     }
-    pre {
-  background: #111827;
-  border: 1px solid #374151;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 12px 0;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-pre code {
-  display: block;
-  color: #e5e7eb;
-  font-family: monospace;
-  font-size: 14px;
-  line-height: 1.6;
-}
-    .code-container {
-  position: relative;
-  margin: 12px 0;
-}
-
-.copy-code {
-  display: block;
-  margin-left: auto;
-  margin-bottom: 8px;
-  padding: 7px 12px;
-  background: #374151;
-  color: white;
-  border: 1px solid #4b5563;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.copy-code:hover {
-  background: #4b5563;
-}
   </style>
 </head>
 
@@ -276,7 +341,12 @@ pre code {
 
     <div class="header-right">
       <div class="status">AI Assistant</div>
-      <button class="new-chat" onclick="newChat()">
+
+      <button
+        class="new-chat"
+        id="newChatButton"
+        type="button"
+      >
         + New Chat
       </button>
     </div>
@@ -284,10 +354,11 @@ pre code {
 
   <main>
 
-    <div id="messages">
+    <div id="messages" aria-live="polite">
 
       <div class="welcome" id="welcome">
-        <h1>Think Smarter.<br>
+        <h1>
+          Think Smarter.<br>
           <span>Discover More.</span>
         </h1>
 
@@ -300,16 +371,24 @@ pre code {
     </div>
 
     <form class="input-box" id="chatForm">
+
       <input
         id="userInput"
         type="text"
         placeholder="Message ZIREXO AI..."
         autocomplete="off"
+        maxlength="5000"
+        required
       >
 
-      <button class="send" id="sendButton" type="submit">
+      <button
+        class="send"
+        id="sendButton"
+        type="submit"
+      >
         Send
       </button>
+
     </form>
 
     <p class="note">
@@ -323,6 +402,8 @@ pre code {
   </footer>
 
   <script>
+    "use strict";
+
     const API_URL =
       "https://zirexo-ai-api.yasinshaikhbba24-27.workers.dev/chat";
 
@@ -332,129 +413,287 @@ pre code {
     const input = document.getElementById("userInput");
     const sendButton = document.getElementById("sendButton");
     const chatForm = document.getElementById("chatForm");
+    const newChatButton = document.getElementById("newChatButton");
+
+    let chatSession = 0;
+    let activeController = null;
+
+    // Scroll to the latest message.
+
+    function scrollToBottom() {
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // Safely format bold, italic and inline code.
+
+    function formatInline(text, element) {
+      const pattern =
+        /(\*\*[\s\S]+?\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+
+      const parts = text.split(pattern);
+
+      parts.forEach(part => {
+        if (
+          part.startsWith("**") &&
+          part.endsWith("**")
+        ) {
+          const bold = document.createElement("strong");
+          bold.textContent = part.slice(2, -2);
+          element.appendChild(bold);
+
+        } else if (
+          part.startsWith("*") &&
+          part.endsWith("*")
+        ) {
+          const italic = document.createElement("em");
+          italic.textContent = part.slice(1, -1);
+          element.appendChild(italic);
+
+        } else if (
+          part.startsWith("`") &&
+          part.endsWith("`")
+        ) {
+          const code = document.createElement("code");
+          code.textContent = part.slice(1, -1);
+          element.appendChild(code);
+
+        } else {
+          element.appendChild(
+            document.createTextNode(part)
+          );
+        }
+      });
+    }
+
+    // Copy code with a fallback for unsupported clipboard access.
+
+    async function copyText(text) {
+      if (
+        navigator.clipboard &&
+        window.isSecureContext
+      ) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+
+      textarea.remove();
+
+      if (!copied) {
+        throw new Error("Copy was not successful");
+      }
+    }
+
+    // Create a code block with a working copy button.
 
     function addCodeBlock(code, element) {
-  const container = document.createElement("div");
-  container.className = "code-container";
+      const container = document.createElement("div");
+      container.className = "code-container";
 
-  const copyButton = document.createElement("button");
-  copyButton.textContent = "Copy Code";
-  copyButton.className = "copy-code";
+      const copyButton = document.createElement("button");
 
-  const pre = document.createElement("pre");
-  const codeElement = document.createElement("code");
+      copyButton.type = "button";
+      copyButton.className = "copy-code";
+      copyButton.textContent = "Copy Code";
 
-  codeElement.textContent = code;
-  pre.appendChild(codeElement);
+      const pre = document.createElement("pre");
+      const codeElement = document.createElement("code");
 
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      copyButton.textContent = "Copied!";
-    } catch (error) {
-      copyButton.textContent = "Copy failed";
+      codeElement.textContent = code;
+
+      pre.appendChild(codeElement);
+
+      copyButton.addEventListener("click", async () => {
+        copyButton.disabled = true;
+
+        try {
+          await copyText(code);
+
+          copyButton.textContent = "Copied!";
+
+        } catch (error) {
+          copyButton.textContent = "Copy failed";
+
+        } finally {
+          setTimeout(() => {
+            copyButton.textContent = "Copy Code";
+            copyButton.disabled = false;
+          }, 1800);
+        }
+      });
+
+      container.appendChild(copyButton);
+      container.appendChild(pre);
+
+      element.appendChild(container);
     }
-  });
 
-  container.appendChild(copyButton);
-  container.appendChild(pre);
-  element.appendChild(container);
-    }
+    // Render headings, lists, paragraphs and code blocks.
 
-   function formatMessage(text, element) {
-  const lines = text.split("\n");
-    let insideCodeBlock = false;
-  let codeBuffer = [];     
+    function formatMessage(text, element) {
+      const lines = String(text).split("\n");
 
-  lines.forEach(line => {
-       if (line.trim().startsWith("```")) {
-      if (insideCodeBlock) {
-        addCodeBlock(codeBuffer.join("\n"), element);
-        codeBuffer = [];
-        insideCodeBlock = false;
-      } else {
-        insideCodeBlock = true;
+      let insideCodeBlock = false;
+      let codeBuffer = [];
+      let listElement = null;
+
+      function closeList() {
+        listElement = null;
       }
-      return;
-    }
 
-    if (insideCodeBlock) {
-      codeBuffer.push(line);
-      return;
-    }     
-    const trimmed = line.trim();
+      lines.forEach(line => {
+        const trimmed = line.trim();
 
-    if (!trimmed) return;
+        // Detect opening or closing code fences.
 
-    if (trimmed.startsWith("# ")) {
-      const h2 = document.createElement("h2");
-      formatInline(trimmed.slice(2), h2);
-      element.appendChild(h2);
+        if (trimmed.startsWith("```")) {
+          closeList();
 
-    } else if (trimmed.startsWith("## ")) {
-      const h3 = document.createElement("h3");
-      formatInline(trimmed.slice(3), h3);
-      element.appendChild(h3);
+          if (insideCodeBlock) {
+            addCodeBlock(
+              codeBuffer.join("\n"),
+              element
+            );
 
-    } else if (/^[-*]\s+/.test(trimmed)) {
-      const item = document.createElement("div");
-      item.appendChild(document.createTextNode("• "));
-      formatInline(trimmed.replace(/^[-*]\s+/, ""), item);
-      element.appendChild(item);
+            codeBuffer = [];
+            insideCodeBlock = false;
 
-    } else if (/^\d+\.\s+/.test(trimmed)) {
-      const item = document.createElement("div");
-      const match = trimmed.match(/^(\d+\.)\s+(.*)$/);
-      item.appendChild(document.createTextNode(match[1] + " "));
-      formatInline(match[2], item);
-      element.appendChild(item);
+          } else {
+            insideCodeBlock = true;
+            codeBuffer = [];
+          }
 
-    } else {
-      const paragraph = document.createElement("p");
-      formatInline(trimmed, paragraph);
-      element.appendChild(paragraph);
-    }
+          return;
+        }
+
+        // Collect lines inside a code block.
+
+        if (insideCodeBlock) {
+          codeBuffer.push(line);
+          return;
+        }
+
+        // Ignore empty lines.
+
+        if (!trimmed) {
+          closeList();
+          return;
+        }
+
+        // Main heading.
+
+        if (trimmed.startsWith("# ")) {
+          closeList();
+
+          const heading = document.createElement("h2");
+
+          formatInline(trimmed.slice(2), heading);
+          element.appendChild(heading);
+
+          return;
+        }
+
+        // Secondary heading.
+
+        if (trimmed.startsWith("## ")) {
+          closeList();
+
+          const heading = document.createElement("h3");
+
+          formatInline(trimmed.slice(3), heading);
+          element.appendChild(heading);
+
+          return;
+        }
+
+        // Unordered list.
+
+        if (/^[-*]\s+/.test(trimmed)) {
+          if (!listElement || listElement.tagName !== "UL") {
+            closeList();
+
+            listElement = document.createElement("ul");
+            element.appendChild(listElement);
+          }
+
+          const item = document.createElement("li");
+
+          formatInline(
+            trimmed.replace(/^[-*]\s+/, ""),
+            item
+          );
+
+          listElement.appendChild(item);
+
+          return;
+        }
+
+        // Numbered list.
+
+        if (/^\d+\.\s+/.test(trimmed)) {
+          if (!listElement || listElement.tagName !== "OL") {
+            closeList();
+
+            listElement = document.createElement("ol");
+            element.appendChild(listElement);
+          }
+
+          const item = document.createElement("li");
+
+          formatInline(
+            trimmed.replace(/^\d+\.\s+/, ""),
+            item
+          );
+
+          listElement.appendChild(item);
+
+          return;
+        }
+
+        // Normal paragraph.
+
+        closeList();
+
+        const paragraph = document.createElement("p");
+
+        formatInline(trimmed, paragraph);
+        element.appendChild(paragraph);
+      });
+
+      // Handle code blocks that do not have a closing fence.
+
       if (insideCodeBlock) {
-    addCodeBlock(codeBuffer.join("\n"), element);
+        addCodeBlock(
+          codeBuffer.join("\n"),
+          element
+        );
       }
-  });
-   } 
-
-   function formatInline(text, element) {
-  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
-  const parts = text.split(pattern);
-
-  parts.forEach(part => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      const bold = document.createElement("strong");
-      bold.textContent = part.slice(2, -2);
-      element.appendChild(bold);
-
-    } else if (part.startsWith("*") && part.endsWith("*")) {
-      const italic = document.createElement("em");
-      italic.textContent = part.slice(1, -1);
-      element.appendChild(italic);
-
-    } else if (part.startsWith("`") && part.endsWith("`")) {
-      const code = document.createElement("code");
-      code.textContent = part.slice(1, -1);
-      element.appendChild(code);
-
-    } else {
-      element.appendChild(document.createTextNode(part));
     }
-  });
-   }
-    
+
+    // Add a message to the chat.
+
     function addMessage(role, text, typing = false) {
       const row = document.createElement("div");
+
       row.className = "message-row " + role;
 
       const avatar = document.createElement("div");
+
       avatar.className = "avatar";
       avatar.textContent = role === "user" ? "YOU" : "AI";
 
       const content = document.createElement("div");
+
       content.className = "message-content";
 
       if (typing) {
@@ -465,20 +704,30 @@ pre code {
 
       row.appendChild(avatar);
       row.appendChild(content);
+
       messages.appendChild(row);
 
-      messages.scrollTop = messages.scrollHeight;
+      scrollToBottom();
 
       return row;
     }
 
+    // Send a message to the ZIREXO AI backend.
+
     async function sendMessage() {
       const text = input.value.trim();
 
-      if (!text || sendButton.disabled) return;
+      if (!text || sendButton.disabled) {
+        return;
+      }
+
+      const currentSession = chatSession;
 
       const welcome = document.getElementById("welcome");
-      if (welcome) welcome.remove();
+
+      if (welcome) {
+        welcome.remove();
+      }
 
       addMessage("user", text);
 
@@ -492,24 +741,58 @@ pre code {
         true
       );
 
+      const controller = new AbortController();
+
+      activeController = controller;
+
       try {
         const response = await fetch(API_URL, {
           method: "POST",
+
           headers: {
             "Content-Type": "application/json"
           },
+
           body: JSON.stringify({
             message: text,
             history: chatHistory
-          })
+          }),
+
+          signal: controller.signal
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+          data = JSON.parse(responseText);
+
+        } catch (error) {
+          throw new Error(
+            "Invalid response from server. Please try again."
+          );
+        }
 
         if (!response.ok) {
           throw new Error(
-            data.detail || data.error || "Request failed"
+            data.detail ||
+            data.error ||
+            "Request failed. Please try again."
           );
+        }
+
+        if (
+          typeof data.reply !== "string" ||
+          !data.reply.trim()
+        ) {
+          throw new Error("No AI response received.");
+        }
+
+        // Ignore replies from an older chat session.
+
+        if (currentSession !== chatSession) {
+          return;
         }
 
         typingRow.remove();
@@ -522,33 +805,58 @@ pre code {
         );
 
       } catch (error) {
+        if (currentSession !== chatSession) {
+          return;
+        }
+
         typingRow.remove();
+
+        if (error.name === "AbortError") {
+          return;
+        }
 
         addMessage(
           "assistant",
           "Sorry, something went wrong. " + error.message
         );
-      }
 
-      input.disabled = false;
-      sendButton.disabled = false;
-      input.focus();
-      messages.scrollTop = messages.scrollHeight;
+      } finally {
+        if (currentSession === chatSession) {
+          input.disabled = false;
+          sendButton.disabled = false;
+          activeController = null;
+          input.focus();
+          scrollToBottom();
+        }
+      }
     }
 
-    chatForm.addEventListener("submit", function(event) {
+    // Handle form submission.
+
+    chatForm.addEventListener("submit", event => {
       event.preventDefault();
       sendMessage();
     });
 
+    // Start a completely new chat.
+
     function newChat() {
+      chatSession++;
+
+      if (activeController) {
+        activeController.abort();
+        activeController = null;
+      }
+
       chatHistory.length = 0;
 
       messages.innerHTML = `
         <div class="welcome" id="welcome">
-          <h1>Think Smarter.<br>
+          <h1>
+            Think Smarter.<br>
             <span>Discover More.</span>
           </h1>
+
           <p>
             Your intelligent multilingual AI assistant.<br>
             Ask questions, explore ideas and learn something new.
@@ -557,8 +865,14 @@ pre code {
       `;
 
       input.value = "";
+      input.disabled = false;
+      sendButton.disabled = false;
+
       input.focus();
     }
+
+    newChatButton.addEventListener("click", newChat);
+
   </script>
 
 </body>
