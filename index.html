@@ -296,24 +296,63 @@
     const chatForm = document.getElementById("chatForm");
 
     function formatMessage(text, element) {
-  const parts = text.split(/(\*\*.*?\*\*|`.*?`|\n)/g);
+  const lines = text.split("\n");
+
+  lines.forEach((line, index) => {
+    const trimmed = line.trim();
+
+    if (trimmed.startsWith("# ")) {
+      const h2 = document.createElement("h2");
+      h2.textContent = trimmed.slice(2);
+      element.appendChild(h2);
+
+    } else if (trimmed.startsWith("## ")) {
+      const h3 = document.createElement("h3");
+      h3.textContent = trimmed.slice(3);
+      element.appendChild(h3);
+
+    } else if (/^[-*]\s+/.test(trimmed)) {
+      const item = document.createElement("div");
+      item.textContent = "• " + trimmed.replace(/^[-*]\s+/, "");
+      element.appendChild(item);
+
+    } else if (/^\d+\.\s+/.test(trimmed)) {
+      const item = document.createElement("div");
+      item.textContent = trimmed;
+      element.appendChild(item);
+
+    } else {
+      const paragraph = document.createElement("p");
+      formatInline(trimmed, paragraph);
+      element.appendChild(paragraph);
+    }
+  });
+}
+
+function formatInline(text, element) {
+  const parts = text.split(/(\*\*.*?\*\*|\*.*?\*|`.*?`)/g);
 
   parts.forEach(part => {
     if (part.startsWith("**") && part.endsWith("**")) {
       const bold = document.createElement("strong");
       bold.textContent = part.slice(2, -2);
       element.appendChild(bold);
+
+    } else if (part.startsWith("*") && part.endsWith("*")) {
+      const italic = document.createElement("em");
+      italic.textContent = part.slice(1, -1);
+      element.appendChild(italic);
+
     } else if (part.startsWith("`") && part.endsWith("`")) {
       const code = document.createElement("code");
       code.textContent = part.slice(1, -1);
       element.appendChild(code);
-    } else if (part === "\n") {
-      element.appendChild(document.createElement("br"));
+
     } else {
       element.appendChild(document.createTextNode(part));
     }
   });
-    }
+}
     function addMessage(role, text, typing = false) {
       const row = document.createElement("div");
       row.className = "message-row " + role;
