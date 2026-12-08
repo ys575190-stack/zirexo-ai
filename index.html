@@ -640,13 +640,52 @@ footer {
   font-size: 16px;
   line-height: 1.8;
 }
+  .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.logo span {
+  color: #ffffff;
+}
+
+.logo b {
+  color: #8aa8ff;
+}
+
+@media (max-width: 500px) {
+  .logo {
+    font-size: 17px;
+    gap: 6px;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+  }
+}
   </style>
 </head>
 
 <body>
 
   <header>
-    <div class="logo">ZIREXO <span>AI</span></div>
+    <div class="logo">
+  <img src="file_0000000070108211bada017ac7eb4ab3.png" alt="ZIREXO AI Logo">
+  <span>ZIREXO <b>AI</b></span>
+    </div>
 
     <div class="header-right">
       <div class="status">AI Assistant</div>
